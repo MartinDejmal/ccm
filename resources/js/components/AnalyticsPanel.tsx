@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, FormEvent } from "react";
+import type { OverviewAnalyticsFilters } from "./OverviewChart";
 type Row = Record<string, any>;
 const colors = [
     "#2166ac",
@@ -231,17 +232,19 @@ export function AnalyticsPanel({
     streams,
     catalogs,
     api,
+    initialFilters,
 }: {
     vehicle: Row;
     streams: Row[];
     catalogs: Row;
     api: (path: string) => Promise<any>;
+    initialFilters?: OverviewAnalyticsFilters;
 }) {
     const [draft, setDraft] = useState({
-        from: "",
-        to: "",
+        from: initialFilters?.from ?? "",
+        to: initialFilters?.to ?? "",
         currency: vehicle.currency_code,
-        energy_stream_id: "",
+        energy_stream_id: initialFilters?.energy_stream_id ?? "",
     });
     const [filters, setFilters] = useState(draft),
         [report, setReport] = useState<Row | null>(null),
