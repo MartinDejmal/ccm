@@ -1,10 +1,12 @@
 # Moje garáž
 
-Implementovaný stav k 21. 10. 2026. Po přihlášení se otevře garáž s kartami vlastních vozidel. Filtr přepíná aktivní, archivovaná nebo všechna vozidla. Z karty lze otevřít tankování a výdaje, upravit údaje nebo vozidlo archivovat.
+Implementovaný stav k 13. 12. 2026. Po přihlášení se otevře garáž s kartami vlastních vozidel. Filtr přepíná aktivní, archivovaná nebo všechna vozidla. Z karty lze otevřít tankování a výdaje, upravit údaje nebo vozidlo archivovat.
 
 ## Založení a úprava
 
-Tlačítko **Přidat vozidlo** otevře formulář: název, značka, model, registrační značka, VIN, datum pořízení, počáteční tachometr, jednotka vzdálenosti a výchozí měna. Při založení se vybere výchozí palivo / energie pro první nádrž nebo médium. Správa dalších médií zatím není součástí garáže.
+Tlačítko **Přidat vozidlo** otevře formulář: název, značka, model, registrační značka, VIN, datum pořízení, počáteční tachometr, jednotka vzdálenosti a výchozí měna. Při založení se vybere výchozí palivo / energie pro první nádrž nebo médium. Volitelně doplňte výbavu či verzi, rok výroby a převodovku. Rok výroby se nezískává z data pořízení.
+
+V editoru uloženého vozidla přidejte další médium výběrem paliva, například AdBlue. Nádrže stejné skupiny pojmenujte odlišně. Název lze změnit i později. Deaktivací zmizí médium z rychlých akcí a nových importů. Historické záznamy zůstanou dostupné. K obnovení použijte aktivaci původní nádrže. Alespoň jedno médium musí zůstat aktivní. Archiv neumožňuje měnit média.
 
 Po uložení vozidla je možné nahrát obrázek. Údaje vozidla a obrázek mají vlastní tlačítko uložení; neuložené úpravy údajů zůstanou při změně obrázku ve formuláři.
 

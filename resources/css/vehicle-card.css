@@ -1,0 +1,118 @@
+.vehicle-overview-card {
+    display: grid;
+    grid-template-columns: minmax(160px, 272px) minmax(0, 1fr) minmax(
+            190px,
+            240px
+        );
+    gap: 20px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ccdcd2;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 16px;
+    color: #14251d;
+}
+.vehicle-overview-card .garage-photo {
+    width: 100%;
+    height: 144px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.vehicle-overview-identity {
+    min-width: 0;
+}
+.vehicle-overview-identity label {
+    font-size: 13px;
+    color: #506259;
+}
+.vehicle-overview-identity select {
+    font-size: 28px;
+    font-weight: 700;
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+    text-overflow: ellipsis;
+    padding: 4px 24px 4px 0;
+    border: 0;
+    background-color: transparent;
+}
+.vehicle-overview-identity p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    margin: 8px 0;
+}
+.vehicle-registration {
+    display: inline-block;
+    border: 1px solid #ccdcd2;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.vehicle-overview-odometer {
+    border-left: 1px solid #ccdcd2;
+    padding-left: 20px;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    min-height: 100px;
+    align-content: center;
+}
+.vehicle-overview-odometer > span,
+.vehicle-overview-odometer small {
+    color: #506259;
+    font-size: 13px;
+}
+.vehicle-overview-odometer strong {
+    font-size: 27px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.vehicle-overview-odometer p {
+    font-size: 13px;
+    margin: 0;
+}
+.vehicle-odometer-warning {
+    color: #755100;
+}
+.vehicle-archive-label {
+    display: block;
+    color: #755100;
+    font-size: 13px;
+}
+.vehicle-overview-card :focus-visible {
+    outline: 3px solid #087948;
+    outline-offset: 3px;
+}
+@media (max-width: 1099px) {
+    .vehicle-overview-card {
+        grid-template-columns: 160px minmax(0, 1fr);
+    }
+    .vehicle-overview-odometer {
+        grid-column: 1/-1;
+        border-left: 0;
+        border-top: 1px solid #ccdcd2;
+        padding: 12px 0 0;
+        min-height: 80px;
+    }
+}
+@media (max-width: 767px) {
+    .vehicle-overview-card {
+        grid-template-columns: 80px minmax(0, 1fr);
+        padding: 12px;
+        gap: 12px;
+    }
+    .vehicle-overview-card .garage-photo {
+        height: 80px;
+    }
+    .vehicle-overview-identity select {
+        font-size: 20px;
+    }
+    .vehicle-overview-identity p {
+        font-size: 13px;
+    }
+    .vehicle-overview-odometer strong {
+        font-size: 24px;
+    }
+}

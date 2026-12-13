@@ -31,7 +31,7 @@ class CcmController extends Controller
 
     public function createVehicle(Request $r)
     {
-        $data = $r->validate(['name' => 'required|string|max:160', 'make' => 'nullable|string|max:100', 'model' => 'nullable|string|max:100', 'registration_plate' => 'nullable|string|max:32', 'vin' => 'nullable|string|max:32', 'acquired_on' => 'nullable|date_format:Y-m-d', 'distance_unit' => ['required', Rule::in(['km', 'mi'])], 'currency_code' => 'required|exists:currencies,code', 'initial_odometer' => 'nullable|decimal:0,3|min:0|max:99999999999.999', 'fuel_sort_id' => 'required|exists:fuel_sorts,id']);
+        $data = $r->validate(['name' => 'required|string|max:160', 'make' => 'nullable|string|max:100', 'model' => 'nullable|string|max:100', 'registration_plate' => 'nullable|string|max:32', 'vin' => 'nullable|string|max:32', 'acquired_on' => 'nullable|date_format:Y-m-d', 'trim' => 'nullable|string|max:100', 'manufacture_year' => 'nullable|integer|digits:4|between:1000,9999', 'transmission' => ['nullable', Rule::in(['manual', 'automatic', 'other'])], 'distance_unit' => ['required', Rule::in(['km', 'mi'])], 'currency_code' => 'required|exists:currencies,code', 'initial_odometer' => 'nullable|decimal:0,3|min:0|max:99999999999.999', 'fuel_sort_id' => 'required|exists:fuel_sorts,id']);
 
         return DB::transaction(function () use ($r, $data) {
             $fuel = DB::table('fuel_sorts')->find($data['fuel_sort_id']);

@@ -1,0 +1,516 @@
+:root {
+    color: #14251d;
+    background: #f0f6f1;
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    font-size: 16px;
+}
+[hidden] {
+    display: none !important;
+}
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+button {
+    min-height: 44px;
+}
+input,
+select,
+textarea {
+    min-height: 44px;
+    font-size: 16px;
+}
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+    outline: 3px solid #087948;
+    outline-offset: 3px;
+}
+.mast {
+    display: block;
+    min-height: 56px;
+    padding: 0 24px;
+    background: #063f2c;
+    border: 0;
+    color: #fff;
+}
+.mast-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 56px;
+    max-width: 1488px;
+    margin: auto;
+}
+.mast .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 0 32px 0 16px;
+    min-height: 32px;
+    border: 0;
+    border-right: 1px solid #6c9583;
+    border-radius: 0;
+    color: #fff;
+    background: transparent;
+    font-size: 36px;
+    font-weight: 850;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+.mast nav {
+    display: flex;
+    align-self: stretch;
+    align-items: stretch;
+    gap: 24px;
+    margin: 0;
+}
+.mast nav button {
+    position: relative;
+    margin: 0;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+.mast nav button[aria-current="page"]::after {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    height: 5px;
+    background: #93ebc2;
+    content: "";
+}
+.mast button:focus-visible,
+.mast summary:focus-visible {
+    outline-color: #93ebc2;
+}
+.mast .menu-toggle {
+    display: none;
+}
+.account {
+    position: relative;
+    margin-left: auto;
+    min-width: 0;
+}
+.account summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+}
+.account summary::-webkit-details-marker {
+    display: none;
+}
+.account summary b {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #b0f3d4;
+    color: #063f2c;
+    font-size: 16px;
+}
+.account summary span {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.account > button {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 20;
+    min-width: 160px;
+    border: 1px solid #ccdcd2;
+    box-shadow: 0 6px 20px #14251d20;
+}
+.workspace {
+    width: 100%;
+    max-width: 1536px;
+    padding: 0 24px 24px;
+    margin: auto;
+}
+.workspace > h1 {
+    margin-top: 24px;
+}
+.crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    color: #063f2c;
+    font-size: 16px;
+}
+.crumb button {
+    max-width: 100%;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #063f2c;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.crumb button:hover {
+    text-decoration: underline;
+}
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1058fr) minmax(300px, 414fr);
+    gap: 16px;
+    align-items: start;
+}
+.overview-primary,
+.overview-aside {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    align-content: start;
+}
+.vehicle-slot,
+.summary-slot,
+.chart-slot,
+.diary-slot,
+.quick-slot,
+.filters-slot,
+.payment-slot,
+.links-slot {
+    min-width: 0;
+}
+.filters-slot:empty {
+    display: none;
+}
+.workspace .notice {
+    border: 1px solid #e6cf83;
+    background: #fff0b8;
+    color: #514215;
+}
+.workspace > section:not(.overview-side-card),
+.workspace > .garage {
+    margin-top: 20px;
+}
+.entry-modal {
+    width: min(760px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #ccdcd2;
+    border-radius: 12px;
+    background: #fff;
+    color: #14251d;
+    box-shadow: 0 24px 90px #063f2c40;
+}
+.entry-modal::backdrop {
+    background: #14251d80;
+}
+.entry-modal .editor {
+    margin: 0;
+    padding: 24px;
+    border: 0;
+    border-radius: 0;
+}
+.entry-modal .editor h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+.entry-modal .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.entry-modal .fields > * {
+    min-width: 0;
+}
+.entry-modal .check {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 14px;
+}
+.entry-modal .check input {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+    margin: 0;
+}
+.entry-modal .actions {
+    justify-content: flex-end;
+}
+.entry-modal .actions button {
+    min-width: 100px;
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+    .mast-inner {
+        gap: 12px;
+    }
+    .mast nav {
+        gap: 8px;
+    }
+    .mast .brand {
+        padding-right: 16px;
+    }
+    .account summary span {
+        max-width: 160px;
+    }
+}
+@media (max-width: 1099px) {
+    .mast-inner {
+        gap: 16px;
+    }
+    .mast .brand {
+        padding: 0 16px 0 0;
+        font-size: 30px;
+    }
+    .mast nav {
+        gap: 4px;
+    }
+    .mast nav button {
+        padding: 8px;
+        font-size: 16px;
+    }
+    .account summary span {
+        display: none;
+    }
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .overview-primary,
+    .overview-aside {
+        display: contents;
+    }
+    .vehicle-slot {
+        grid-column: 1 / -1;
+        order: 1;
+    }
+    .quick-slot {
+        grid-column: 1 / -1;
+        order: 2;
+    }
+    .summary-slot {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+    .chart-slot {
+        grid-column: 1 / -1;
+        order: 4;
+    }
+    .filters-slot {
+        grid-column: 1 / -1;
+        order: 5;
+    }
+    .diary-slot {
+        grid-column: 1 / -1;
+        order: 6;
+    }
+    .payment-slot {
+        order: 7;
+    }
+    .links-slot {
+        order: 8;
+    }
+}
+@media (max-width: 767px) {
+    .mast {
+        padding: 0 12px;
+    }
+    .mast-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .mast .brand {
+        border: 0;
+        font-size: 30px;
+    }
+    .mast .brand svg {
+        width: 32px;
+    }
+    .mast .menu-toggle {
+        display: block;
+        padding: 8px;
+        margin-left: auto;
+        border: 1px solid #6c9583;
+        background: transparent;
+        color: #fff;
+        font-size: 16px;
+    }
+    .account {
+        margin-left: 4px;
+    }
+    .account summary {
+        gap: 4px;
+    }
+    .account summary b {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+    .mast nav {
+        display: none;
+        flex-basis: 100%;
+        order: 4;
+        padding-bottom: 8px;
+    }
+    .mast nav.expanded {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mast nav button {
+        text-align: center;
+    }
+    .workspace {
+        padding: 0 12px 20px;
+    }
+    .crumb {
+        gap: 8px;
+        font-size: 14px;
+        padding: 4px 0;
+    }
+    .crumb button {
+        font-size: 14px;
+    }
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .payment-slot {
+        grid-column: 1 / -1;
+        order: 5;
+    }
+    .filters-slot {
+        order: 6;
+    }
+    .diary-slot {
+        order: 7;
+    }
+    .links-slot {
+        grid-column: 1 / -1;
+        order: 8;
+    }
+    .entry-modal {
+        width: calc(100% - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+    .entry-modal .editor {
+        padding: 16px;
+    }
+    .entry-modal .fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .entry-modal .actions {
+        justify-content: stretch;
+    }
+    .entry-modal .actions button {
+        flex: 1;
+    }
+}
+.diary-filters form {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    grid-template-columns: minmax(0, 1fr);
+}
+.diary-filters label,
+.overview-chart-controls label {
+    margin: 0;
+}
+.diary-filters {
+    margin: 0;
+}
+.diary-date-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.media-summary-note summary {
+    cursor: pointer;
+    font-size: 12px;
+}
+.overview-chart-svg text {
+    font-size: 12px;
+}
+.overview-chart-svg {
+    height: 140px;
+}
+@media (min-width: 768px) {
+    .media-summary th,
+    .media-summary td {
+        padding: 4px 12px;
+    }
+    .media-summary-note {
+        margin: 0 18px 5px;
+    }
+    .overview-chart {
+        padding: 6px 16px;
+    }
+    .overview-chart-range {
+        float: right;
+        margin: 0;
+    }
+    .overview-chart-legend {
+        min-height: 20px;
+    }
+    .overview-chart-footer button {
+        min-height: 30px;
+    }
+    .overview-chart-footer {
+        margin-top: -32px;
+    }
+    .diary-table td,
+    .diary-table th {
+        padding: 4px 6px;
+    }
+    .diary-type small:empty {
+        display: none;
+    }
+    .diary-type small {
+        display: inline;
+        margin-left: 4px;
+    }
+    .diary-heading {
+        margin: 0;
+    }
+    .diary-filter-status {
+        margin: 2px 0;
+    }
+}
+@media (max-width: 767px) {
+    .media-summary-note summary,
+    .overview-chart-data summary,
+    .diary-filters summary {
+        min-height: 44px;
+        align-content: center;
+    }
+    .diary-sort {
+        min-height: 44px;
+        white-space: normal;
+    }
+    .diary-actions button {
+        display: block;
+        margin: 2px auto;
+    }
+}
+@media (max-width: 410px) {
+    .diary-date-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

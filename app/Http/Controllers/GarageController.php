@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Vehicle;
+use App\Models\VehicleEvent;
 use App\Services\VehicleAvatar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,29 @@ class GarageController extends Controller
     public function show(Request $r, string $vehicle)
     {
         return $this->vehicle($r, $vehicle);
+    }
+
+    public function odometer(Request $r, string $vehicle)
+    {
+        $v = $this->vehicle($r, $vehicle);
+        $events = VehicleEvent::where('vehicle_id', $v->id)->whereNotNull('odometer');
+        $latest = (clone $events)->orderByDesc('occurred_on')->orderByDesc('day_sequence')->orderByDesc('id')->first();
+        $uncertain = false;
+        if ($latest) {
+            $sameDay = (clone $events)->where('occurred_on', $latest->occurred_on)->get();
+            if ($sameDay->pluck('odometer')->unique()->count() > 1) {
+                $uncertain = $sameDay->contains(fn ($event) => (int) $event->day_sequence === 0)
+                    || $sameDay->groupBy('day_sequence')->contains(fn ($group) => $group->pluck('odometer')->unique()->count() > 1);
+            }
+        }
+
+        return response()->json([
+            'value' => $latest?->odometer ?? $v->initial_odometer,
+            'occurred_on' => $latest?->occurred_on,
+            'distance_unit' => $v->distance_unit,
+            'source' => $latest ? 'event' : ($v->initial_odometer !== null ? 'initial' : 'unknown'),
+            'uncertain' => $uncertain,
+        ]);
     }
 
     public static function audit(Vehicle $v, Request $r, string $action, ?array $before): void
@@ -48,6 +72,8 @@ class GarageController extends Controller
             'make' => 'nullable|string|max:100', 'model' => 'nullable|string|max:100',
             'registration_plate' => 'nullable|string|max:32', 'vin' => 'nullable|string|max:32',
             'acquired_on' => 'nullable|date_format:Y-m-d',
+            'trim' => 'nullable|string|max:100', 'manufacture_year' => 'nullable|integer|digits:4|between:1000,9999',
+            'transmission' => ['nullable', Rule::in(['manual', 'automatic', 'other'])],
             'initial_odometer' => 'nullable|decimal:0,3|min:0|max:99999999999.999',
             'distance_unit' => ['required', Rule::in(['km', 'mi'])], 'currency_code' => 'required|exists:currencies,code',
         ]);

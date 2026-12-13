@@ -1,0 +1,105 @@
+.overview-side-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #ccdcd2;
+    border-radius: 12px;
+    background: #fff;
+    color: #14251d;
+}
+.overview-side-card h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+.overview-payment-content {
+    min-height: 64px;
+}
+.overview-payment-content p {
+    margin: 8px 0;
+}
+.overview-payment-detail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.overview-side-icon {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    color: #005438;
+}
+.overview-payment-name {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.overview-payment-name time {
+    font-variant-numeric: tabular-nums;
+}
+.overview-payment-amount {
+    margin-left: auto;
+    padding-left: 12px;
+    border-left: 1px solid #ccdcd2;
+    font-size: 22px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.overview-payment-status {
+    color: #8d2c22;
+    font-size: 14px;
+    font-weight: 600;
+}
+.overview-side-card .overview-payment-estimate,
+.overview-archive-note {
+    color: #506259;
+    font-size: 13px;
+}
+.overview-side-card .overview-text-button {
+    min-height: 44px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    color: #005438;
+    text-decoration: underline;
+    font-size: 16px;
+}
+.overview-side-card .overview-plans-button {
+    display: block;
+    margin: 0 auto;
+}
+.overview-side-card .overview-management-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #14251d;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 400;
+}
+.overview-management-link + .overview-management-link {
+    border-top: 1px solid #e6eee9;
+}
+.overview-management-link > span {
+    margin-left: auto;
+}
+.overview-side-card button:focus-visible {
+    outline: 3px solid #087948;
+    outline-offset: 2px;
+}
+@media (max-width: 380px) {
+    .overview-payment-detail {
+        flex-wrap: wrap;
+    }
+    .overview-payment-amount {
+        margin-left: 40px;
+        padding: 0;
+        border: 0;
+        font-size: 20px;
+    }
+}

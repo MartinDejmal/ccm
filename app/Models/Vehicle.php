@@ -22,6 +22,6 @@ class Vehicle extends Model
 
     protected function casts(): array
     {
-        return ['id' => 'string', 'owner_id' => 'string', 'initial_odometer' => 'decimal:3', 'revision' => 'integer', 'acquired_on' => 'date:Y-m-d', 'archived_at' => 'datetime'];
+        return ['id' => 'string', 'owner_id' => 'string', 'initial_odometer' => 'decimal:3', 'manufacture_year' => 'integer', 'revision' => 'integer', 'acquired_on' => 'date:Y-m-d', 'archived_at' => 'datetime'];
     }
 }
