@@ -52,4 +52,30 @@ class DiaryTest extends TestCase
         $this->getJson($base)->assertOk();
         $this->actingAs(User::factory()->create())->getJson($base)->assertNotFound();
     }
+    public function test_combined_search_dates_currency_category_and_totals_are_scoped_and_literal(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $v = $this->vehicle();
+        $base = "/api/v1/vehicles/{$v['id']}/diary";
+        $target = $this->expense($v, ['occurred_on' => '2025-01-01', 'note' => 'Cena 10%_ servis', 'amount' => '-20.50']);
+        for ($i = 0; $i < 26; $i++) {
+            $this->expense($v, ['note' => 'Cena 100X servis']);
+        }
+        $this->expense($v, ['occurred_on' => '2025-01-01', 'note' => 'Cena 10%_ servis', 'currency_code' => 'EUR']);
+        $removed = $this->expense($v, ['occurred_on' => '2025-01-01', 'note' => 'Cena 10%_ servis']);
+        VehicleEvent::findOrFail($removed['event']['id'])->delete();
+        $other = $this->vehicle();
+        $this->expense($other, ['occurred_on' => '2025-01-01', 'note' => 'Cena 10%_ servis']);
+        $this->getJson($base.'?'.http_build_query(['search' => '  10%_ SERvis ', 'from' => '2025-01-01', 'to' => '2025-01-01', 'currency' => 'CZK', 'expense_type_id' => 2]))
+            ->assertOk()->assertJsonPath('total', 1)->assertJsonPath('data.0.id', $target['event']['id'])->assertJsonPath('totals.0.total', '-20.5000');
+        $label = DB::table('expense_types')->find(2)->label;
+        $this->getJson($base.'?'.http_build_query(['search' => mb_strtoupper($label)]))->assertOk()->assertJsonPath('total', 28);
+        $this->getJson($base.'?search=not-found')->assertJsonPath('total', 0)->assertJsonCount(0, 'totals');
+        $this->getJson($base.'?from=2026-02-01&to=2026-01-01')->assertUnprocessable();
+        $this->getJson($base.'?kind=fueling&expense_type_id=2')->assertJsonPath('total', 0);
+        $this->getJson($base.'?'.http_build_query(['created_id' => $target['event']['id'], 'from' => '2026-01-01']))->assertJsonPath('created_visible', false);
+        $this->getJson($base.'?'.http_build_query(['created_id' => $target['event']['id']]))->assertJsonPath('created_visible', true);
+        $this->getJson($base.'?page=2')->assertJsonPath('current_page', 2);
+    }
+
 }
