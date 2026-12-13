@@ -1,6 +1,8 @@
-import { useState, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
+import { StreamManager } from "./StreamManager";
 type Row = Record<string, any>;
 type Props = {
+    editVehicleId?: string;
     vehicles: Row[];
     catalogs: Row;
     api: (path: string, method?: string, data?: Row | FormData) => Promise<any>;
@@ -51,6 +53,7 @@ export function VehicleImage({
 }
 export function Garage({
     vehicles,
+    editVehicleId,
     catalogs,
     api,
     changed,
@@ -65,6 +68,19 @@ export function Garage({
     const [archive, setArchive] = useState<Row | null>(null);
     const [file, setFile] = useState<File | null>(null);
     const [fileKey, setFileKey] = useState(0);
+    const openedVehicle = useRef<string | undefined>(undefined);
+    useEffect(() => {
+        if (!editVehicleId) {
+            openedVehicle.current = undefined;
+            return;
+        }
+        if (openedVehicle.current === editVehicleId) return;
+        const vehicle = vehicles.find((v) => v.id === editVehicleId);
+        if (vehicle) {
+            openedVehicle.current = editVehicleId;
+            edit(vehicle);
+        }
+    }, [editVehicleId, vehicles]);
     async function run(action: () => Promise<void>) {
         setBusy(true);
         setError("");
@@ -111,6 +127,9 @@ export function Garage({
                 "name",
                 "make",
                 "model",
+                "trim",
+                "manufacture_year",
+                "transmission",
                 "vin",
                 "registration_plate",
                 "acquired_on",
@@ -289,6 +308,49 @@ export function Garage({
                                 {field("Značka", "make", "text", false, 100)}
                                 {field("Model", "model", "text", false, 100)}
                                 {field(
+                                    "Verze / výbava",
+                                    "trim",
+                                    "text",
+                                    false,
+                                    100,
+                                )}
+                                <label>
+                                    Rok výroby
+                                    <input
+                                        type="number"
+                                        min="1000"
+                                        max="9999"
+                                        step="1"
+                                        value={editor.manufacture_year ?? ""}
+                                        onChange={(e) =>
+                                            setEditor({
+                                                ...editor,
+                                                manufacture_year:
+                                                    e.target.value,
+                                            })
+                                        }
+                                    />
+                                </label>
+                                <label>
+                                    Převodovka
+                                    <select
+                                        value={editor.transmission ?? ""}
+                                        onChange={(e) =>
+                                            setEditor({
+                                                ...editor,
+                                                transmission: e.target.value,
+                                            })
+                                        }
+                                    >
+                                        <option value="">Neuvedena</option>
+                                        <option value="manual">Manuální</option>
+                                        <option value="automatic">
+                                            Automatická
+                                        </option>
+                                        <option value="other">Jiná</option>
+                                    </select>
+                                </label>
+                                {field(
                                     "Registrační značka",
                                     "registration_plate",
                                     "text",
@@ -391,6 +453,26 @@ export function Garage({
                             </div>
                         </fieldset>
                     </form>
+                    {editor.id && (
+                        <StreamManager
+                            vehicle={editor}
+                            api={api}
+                            refresh={async () => {
+                                await refresh();
+                                const latest = await api(
+                                    `/vehicles/${editor.id}`,
+                                );
+                                setEditor((current) =>
+                                    current?.id === latest.id
+                                        ? {
+                                              ...current,
+                                              revision: latest.revision,
+                                          }
+                                        : current,
+                                );
+                            }}
+                        />
+                    )}
                     {editor.id ? (
                         <form
                             className="avatar-editor"
