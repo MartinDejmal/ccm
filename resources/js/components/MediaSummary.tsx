@@ -241,13 +241,14 @@ export function MediaSummary({ vehicle, api }: Props) {
                             </tbody>
                         </table>
                     )}
-                    <p className="media-summary-note">
+                    <details className="media-summary-note">
+                        <summary>Jak se počítají hodnoty?</summary>
                         Vzdálenost a množství zahrnují pouze úplné platné
                         intervaly. Náklady zahrnují všechny nákupy média včetně
                         první a neuzavřené nádrže, po vratkách, odděleně podle
                         měny. Dodávky na vzdálenost nejsou měřenou spotřebou.
                         Vzdálenosti různých médií se nesčítají.
-                    </p>
+                    </details>
                 </>
             )}
         </section>

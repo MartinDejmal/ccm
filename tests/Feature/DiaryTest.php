@@ -52,6 +52,7 @@ class DiaryTest extends TestCase
         $this->getJson($base)->assertOk();
         $this->actingAs(User::factory()->create())->getJson($base)->assertNotFound();
     }
+
     public function test_combined_search_dates_currency_category_and_totals_are_scoped_and_literal(): void
     {
         $this->actingAs(User::factory()->create());
@@ -77,5 +78,4 @@ class DiaryTest extends TestCase
         $this->getJson($base.'?'.http_build_query(['created_id' => $target['event']['id']]))->assertJsonPath('created_visible', true);
         $this->getJson($base.'?page=2')->assertJsonPath('current_page', 2);
     }
-
 }

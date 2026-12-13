@@ -47,6 +47,19 @@ function MonthlyChart({
     to: string;
 }) {
     const rows: Row[] = stream.monthly;
+    const plot = useRef<SVGSVGElement>(null);
+    const [width, setWidth] = useState(840);
+    useEffect(() => {
+        if (!plot.current) return;
+        const observer = new ResizeObserver(([entry]) => {
+            if (entry.contentRect.width)
+                setWidth(Math.max(240, Math.round(entry.contentRect.width)));
+        });
+        observer.observe(plot.current);
+        return () => observer.disconnect();
+    }, [rows.length]);
+    const start = width < 500 ? 42 : 56,
+        end = width - 12;
     const [active, setActive] = useState<string | null>(null);
     const unit = `${stream.quantity_unit}/100 ${stream.distance_unit}`;
     const average = stream.average_consumption ?? stream.delivery_per_distance;
@@ -68,10 +81,12 @@ function MonthlyChart({
         maximum = high + padding;
     const x = (row: Row) =>
         first === last
-            ? 420
-            : 64 + ((monthIndex(row.month) - first) / (last - first)) * 752;
+            ? (start + end) / 2
+            : start +
+              ((monthIndex(row.month) - first) / (last - first)) *
+                  (end - start);
     const y = (value: string | number) =>
-        158 - ((Number(value) - minimum) / (maximum - minimum)) * 136;
+        112 - ((Number(value) - minimum) / (maximum - minimum)) * 100;
     const groups: Row[][] = [];
     rows.forEach((row, i) => {
         if (!i || monthIndex(row.month) - monthIndex(rows[i - 1].month) > 1)
@@ -80,7 +95,11 @@ function MonthlyChart({
     });
     const visible = rows.find((row) => row.month === active);
     const ticks = Array.from(
-        new Set([first, Math.round((first + last) / 2), last]),
+        new Set(
+            width < 480
+                ? [first, last]
+                : [first, Math.round((first + last) / 2), last],
+        ),
     );
     return (
         <>
@@ -92,7 +111,8 @@ function MonthlyChart({
             </div>
             <svg
                 className="overview-chart-svg"
-                viewBox="0 0 840 190"
+                ref={plot}
+                viewBox={`0 0 ${width} 140`}
                 role="group"
                 aria-label={`Měsíční ${stream.method === "delivery_only" ? "dodávky na vzdálenost" : "spotřeba"} v ${unit}. Přesné údaje jsou v tabulce.`}
             >
@@ -101,13 +121,17 @@ function MonthlyChart({
                     return (
                         <g key={tick}>
                             <line
-                                x1="64"
-                                x2="816"
+                                x1={start}
+                                x2={end}
                                 y1={y(value)}
                                 y2={y(value)}
                                 stroke="#d8e1db"
                             />
-                            <text x="56" y={y(value) + 4} textAnchor="end">
+                            <text
+                                x={start - 6}
+                                y={y(value) + 4}
+                                textAnchor="end"
+                            >
                                 {value.toLocaleString("cs-CZ", {
                                     maximumFractionDigits: 2,
                                 })}
@@ -126,7 +150,7 @@ function MonthlyChart({
                         <g key={group[0].month}>
                             {group.length > 1 && (
                                 <path
-                                    d={`${line} L${x(group.at(-1)!)},158 L${x(group[0])},158 Z`}
+                                    d={`${line} L${x(group.at(-1)!)},112 L${x(group[0])},112 Z`}
                                     fill="#087948"
                                     fillOpacity=".1"
                                 />
@@ -142,8 +166,8 @@ function MonthlyChart({
                 })}
                 {average !== null && (
                     <line
-                        x1="64"
-                        x2="816"
+                        x1={start}
+                        x2={end}
                         y1={y(average)}
                         y2={y(average)}
                         stroke="#62776f"
@@ -201,12 +225,21 @@ function MonthlyChart({
                             key={tick}
                             x={
                                 first === last
-                                    ? 420
-                                    : 64 +
-                                      ((tick - first) / (last - first)) * 752
+                                    ? (start + end) / 2
+                                    : start +
+                                      ((tick - first) / (last - first)) *
+                                          (end - start)
                             }
-                            y="181"
-                            textAnchor="middle"
+                            y="134"
+                            textAnchor={
+                                first === last
+                                    ? "middle"
+                                    : tick === last
+                                      ? "end"
+                                      : tick === first
+                                        ? "start"
+                                        : "middle"
+                            }
                         >
                             {monthLabel(month, true)}
                         </text>

@@ -15,7 +15,7 @@ use Illuminate\Validation\ValidationException;
 Route::get('/ready', function () {
     try {
         DB::select('SELECT 1');
-        if (DB::table('migrations')->whereIn('migration', ['2026_10_20_000002_seed_catalogs', '2026_10_21_000001_create_import_previews', '2026_10_21_000002_add_vehicle_garage', '2026_10_21_000003_complete_csv_imports', '2026_10_22_000001_add_consumption_history_break', '2026_10_22_000002_create_recurring_expense_plans'])->count() !== 6) {
+        if (DB::table('migrations')->whereIn('migration', ['2026_10_20_000002_seed_catalogs', '2026_10_21_000001_create_import_previews', '2026_10_21_000002_add_vehicle_garage', '2026_10_21_000003_complete_csv_imports', '2026_10_22_000001_add_consumption_history_break', '2026_10_22_000002_create_recurring_expense_plans', '2026_12_13_000001_add_vehicle_technical_details'])->count() !== 7) {
             return response()->json(['ready' => false], 503);
         }
 
@@ -35,6 +35,11 @@ Route::prefix('api/v1')->group(function () {
         return ['user' => $r->user()];
     })->middleware('throttle:5,1');
     Route::middleware('auth')->group(function () {
+        require __DIR__.'/odometer.php';
+        require __DIR__.'/streams.php';
+        require __DIR__.'/media-summary.php';
+        require __DIR__.'/diary.php';
+
         Route::get('/me', fn (Request $r) => $r->user());
         Route::post('/logout', function (Request $r) {
             Auth::logout();

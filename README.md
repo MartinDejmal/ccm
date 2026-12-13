@@ -4,6 +4,8 @@ Responzivní web pro evidenci provozu auta: tankování, nabíjení a ostatní v
 
 ## Aktuální stav
 
+[Nový přehled vozidla](docs/program/prehled.md) propojuje rychlé zadání, souhrny médií, graf, nejbližší platbu a společný deník. [Desktop](docs/navrh/prehled-desktop.png) · [Mobil](docs/navrh/prehled-mobil.png)
+
 První MVP je nasazené a uživatelem ověřené: založení účtu, přihlášení, přidání vozidla a ruční zadávání tankování i výdajů. Opravena je také kompatibilita identifikátorů požadavků s dočasným provozem přes HTTP.
 
 Nově je dostupná **Moje garáž**: více vozidel, úprava údajů, archivace a obnovení, vlastní obrázek / avatar. Obrázky jsou neveřejné a uložené v trvalém Docker volume.
@@ -34,7 +36,8 @@ Dokončen je **krok 10: plány opakovaných výdajů**, včetně výslovného za
 | Hotovo – krok 9 | Výpočty spotřeby a kvalita historie | Plná–plná, částečná/první/neplatná tankování, vážené průměry, pokrytí období, pořadí a mezery; elektřina/AdBlue jako dodávky |
 | Hotovo – krok 10 | Plány opakovaných výdajů | Výslovné založení, kotevní termíny, úpravy/ukončení, skutečné platby, audit a ochrana při vrácení importu |
 | Hotovo – základ kroku 11 | Analytika a grafy | Rozložení nákladů, měsíční vážená spotřeba a histogram po 0,5 l; náklady na vzdálenost a další přehledy zůstávají ve frontě |
-| Ve frontě – dokončení kroků 3–6 | Správa historie a vozidel | Další média, obnova záznamů, pokročilá pole a zobrazení auditu |
+| Hotovo – issues #1 až #9 | Přehled a společný deník | Technické údaje a odečet, více médií, rychlé akce, hledání, vážený graf, souhrny, nejbližší platba a responzivní rozložení |
+| Ve frontě – dokončení kroků 3–6 | Správa historie a vozidel | Obnova záznamů, pokročilá pole a zobrazení auditu |
 | Ve frontě – technické dokončení | Mobilní API a provozní ověření | Úplný OpenAPI kontrakt, tokeny zařízení, další statická analýza, cílová MariaDB LTS a finální přejímka |
 | Později | Rozšíření | Nativní iOS/Android klienti, účtenky, sdílení vozidel, notifikace, kurzy a přímá synchronizace |
 
@@ -52,11 +55,11 @@ Současná omezení: bez převodu jednotek, jeden zvolený proud média na soubo
 
 ## Spotřeba
 
-Záložka **Spotřeba** počítá každé médium zvlášť, uvádí hranice a vzorec intervalů a vysvětluje nedostupné výsledky. Původní Consumption a BC zůstávají oddělené. Filtr období zahrnuje do průměru pouze celé intervaly uvnitř hranic. Pořadí ve stejném dni a označení chybějící historie lze upravit ve formuláři tankování. [Pravidla a návod](docs/program/spotreba.md).
+**Detail spotřeby** u grafu počítá každé médium zvlášť, uvádí hranice a vzorec intervalů a vysvětluje nedostupné výsledky. Původní Consumption a BC zůstávají oddělené. Filtr období zahrnuje do průměru pouze celé intervaly uvnitř hranic. Pořadí ve stejném dni a označení chybějící historie lze upravit ve formuláři tankování. [Pravidla a návod](docs/program/spotreba.md).
 
 ## Spuštění a aktualizace
 
-[Spuštění, konfigurace a Docker deploy](docs/program/spusteni.md). Připojení přes DB_URL v chráněném env souboru mimo repozitář; produkční Compose nezakládá DB server. Tato verze přidává migraci `2026_10_22_000002_create_recurring_expense_plans` (plány, propojené platby a audit). Deploy skript provede chybějící migrace před startem nové aplikace. Zálohujte DB i volume `ccm_storage`, ve kterém jsou nyní také obrázky vozidel.
+[Spuštění, konfigurace a Docker deploy](docs/program/spusteni.md). Připojení přes DB_URL v chráněném env souboru mimo repozitář; produkční Compose nezakládá DB server. Tato verze přidává migraci `2026_12_13_000001_add_vehicle_technical_details` (výbava, rok výroby a převodovka). Deploy skript provede chybějící migrace před startem nové aplikace. Zálohujte DB i volume `ccm_storage`, ve kterém jsou nyní také obrázky vozidel.
 
 ## Ověření
 
