@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -104,6 +105,29 @@ class MediaSummaryTest extends TestCase
             $this->assertSame('500.000', $s['accounted_distance']);
             $this->assertSame('150.0000', $s['costs'][0]['amount']);
         }
+    }
+
+    public function test_import_reversal_updates_interval_and_financial_totals(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $v = $this->vehicle();
+        $this->fill($v, '2026-01-01', '1000', '40', '1600');
+        $batch = $this->postJson("/api/v1/vehicles/{$v['id']}/imports", [
+            'file' => UploadedFile::fake()->createWithContent('fuel.csv', "Date;Odometer;Quantity;Total price;Currency;Type;Fuel;Consumption;BC-Consumption\n02.01.2026;1500,000;25,0000;1000,0000;CZK;1;1;0;0"),
+            'kind' => 'fueling', 'profile' => 'ccm', 'distance_unit' => 'km', 'quantity_unit' => 'l',
+            'energy_stream_id' => $v['stream'], 'decimal_separator' => ',',
+        ])->assertCreated()->json();
+        $base = "/api/v1/vehicles/{$v['id']}/imports/{$batch['id']}";
+        $batch = $this->postJson("$base/review", ['revision' => $batch['revision']])->assertOk()->json();
+        $this->postJson("$base/confirm", ['revision' => $batch['revision'], 'review_token' => $batch['review_token'], 'request_key' => (string) Str::uuid(), 'acknowledged' => true])->assertOk();
+        $s = $this->summary($v)['streams'][0];
+        $this->assertSame('5.0000', $s['average_consumption']);
+        $this->assertSame('2600.0000', $s['costs'][0]['amount']);
+        $state = $this->getJson("$base/reversal")->assertOk()->json();
+        $this->postJson("$base/revert", ['revision' => $state['revision'], 'review_token' => $state['review_token'], 'request_key' => (string) Str::uuid(), 'conflict_policy' => 'abort', 'acknowledged' => true])->assertOk();
+        $s = $this->summary($v)['streams'][0];
+        $this->assertNull($s['average_consumption']);
+        $this->assertSame('1600.0000', $s['costs'][0]['amount']);
     }
 
     public function test_authentication_ownership_and_archived_read_access(): void
