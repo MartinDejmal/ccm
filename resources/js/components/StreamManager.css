@@ -1,0 +1,43 @@
+.stream-manager {
+    margin-top: 24px;
+    min-width: 0;
+}
+.stream-manager fieldset {
+    min-width: 0;
+}
+.stream-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+}
+.stream-row,
+.stream-add {
+    border: 1px solid #ccdcd2;
+    border-radius: 10px;
+    padding: 12px;
+    min-width: 0;
+}
+.stream-row p {
+    overflow-wrap: anywhere;
+}
+.stream-add {
+    margin-top: 16px;
+}
+.stream-manager input,
+.stream-manager select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.stream-manager button {
+    min-height: 44px;
+    white-space: normal;
+}
+.stream-manager .actions {
+    flex-wrap: wrap;
+}
+@media (max-width: 400px) {
+    .stream-manager .actions > button {
+        width: 100%;
+    }
+}
