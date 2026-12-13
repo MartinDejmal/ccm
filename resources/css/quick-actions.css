@@ -1,0 +1,74 @@
+.quick-actions {
+    min-width: 0;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #ccdcd2;
+    border-radius: 12px;
+}
+.quick-actions h2 {
+    margin: 0 0 12px;
+    color: #14251d;
+    font-size: 22px;
+}
+.quick-actions-desktop {
+    display: grid;
+    gap: 12px;
+}
+.quick-actions .quick-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #005438;
+    border-radius: 8px;
+    background: #005438;
+    color: #fff;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+.quick-actions .quick-action span {
+    font-size: 24px;
+    line-height: 1;
+}
+.quick-actions .quick-action-additive {
+    background: #c8e2ff;
+    border-color: #b0d5ff;
+    color: #083b70;
+}
+.quick-actions .quick-action-expense {
+    background: #fff;
+    color: #005438;
+}
+.quick-actions button:focus-visible {
+    outline: 3px solid #087948;
+    outline-offset: 3px;
+}
+.quick-actions-note {
+    color: #506259;
+    font-size: 14px;
+}
+.quick-actions-mobile {
+    display: none;
+}
+@media (max-width: 1099px) {
+    .quick-actions h2 {
+        display: none;
+    }
+    .quick-actions-desktop {
+        display: none;
+    }
+    .quick-actions-mobile {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+    }
+    .quick-actions-choice {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: 8px;
+    }
+}
